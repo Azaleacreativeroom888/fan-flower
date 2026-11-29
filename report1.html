@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はな一覧メモ | 花のべんきょうノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Yusei+Magic&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#d6ebfc; --petal:#7db4ec; --blue:#3f86d0; --navy:#1d4a85;
+  --sun:#f8c630; --amber:#e8960b; --brown:#5a3912; --leaf:#4b7a2b; --cream:#fff8df;
+  --text:#1f2a3a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;color:var(--text);line-height:1.8;background:var(--cream)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+.nemo{
+  background-color:var(--sky);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg transform='translate(22,22)'%3E%3Cellipse cy='-7' rx='6' ry='8' fill='%237db4ec' transform='rotate(0)'/%3E%3Cellipse cy='-7' rx='6' ry='8' fill='%237db4ec' transform='rotate(72)'/%3E%3Cellipse cy='-7' rx='6' ry='8' fill='%237db4ec' transform='rotate(144)'/%3E%3Cellipse cy='-7' rx='6' ry='8' fill='%237db4ec' transform='rotate(216)'/%3E%3Cellipse cy='-7' rx='6' ry='8' fill='%237db4ec' transform='rotate(288)'/%3E%3Ccircle r='4.5' fill='%23fff'/%3E%3Ccircle cx='-1.5' cy='-1' r='.8' fill='%231d4a85'/%3E%3Ccircle cx='1.5' cy='1' r='.8' fill='%231d4a85'/%3E%3C/g%3E%3Cg transform='translate(66,62) scale(.8)'%3E%3Cellipse cy='-7' rx='6' ry='8' fill='%235a9fe0' transform='rotate(20)'/%3E%3Cellipse cy='-7' rx='6' ry='8' fill='%235a9fe0' transform='rotate(92)'/%3E%3Cellipse cy='-7' rx='6' ry='8' fill='%235a9fe0' transform='rotate(164)'/%3E%3Cellipse cy='-7' rx='6' ry='8' fill='%235a9fe0' transform='rotate(236)'/%3E%3Cellipse cy='-7' rx='6' ry='8' fill='%235a9fe0' transform='rotate(308)'/%3E%3Ccircle r='4.5' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E");
+  position:relative;
+}
+.nemo::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(214,235,252,.15),rgba(214,235,252,.9) 100%);pointer-events:none}
+.nemo > *{position:relative}
+
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;padding:1rem clamp(1rem,5vw,3rem)}
+.logo{font-family:"Yusei Magic","Zen Maru Gothic",sans-serif;font-size:1.3rem;color:var(--navy);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;list-style:none}
+nav a{text-decoration:none;color:var(--navy);font-weight:500;padding:.2rem .1rem;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-bottom-color:var(--blue)}
+
+.title{text-align:center;padding:2rem 1rem 2.4rem}
+.title h1{font-family:"Yusei Magic","Zen Maru Gothic",sans-serif;font-weight:400;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--navy)}
+.title p{color:#2c4a6e}
+
+.list{background:linear-gradient(to bottom,var(--sky),var(--cream) 260px);padding:1rem clamp(.8rem,4vw,2rem) 3rem}
+.table-wrap{max-width:1000px;margin:0 auto;background:#fff;border:2px solid var(--petal);border-radius:20px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{background:var(--blue);color:#fff;text-align:left;padding:.7rem 1rem;font-size:.95rem;white-space:nowrap}
+td{padding:.9rem 1rem;vertical-align:top;border-top:1px solid #d9e8f6;font-size:.95rem}
+td.name{font-weight:700;color:var(--navy);white-space:nowrap}
+td.sci{font-style:italic;color:#3b5a80}
+tbody tr:nth-child(even){background:#f4f9ff}
+
+@media (max-width:720px){
+  thead{position:absolute;left:-9999px}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{padding:.8rem 1rem;border-top:1px solid #d9e8f6}
+  tbody tr:first-child{border-top:none}
+  td{border:none;padding:.15rem 0}
+  td::before{content:attr(data-label) "：";font-weight:700;color:var(--blue);font-size:.85rem}
+  td.name{font-size:1.1rem;white-space:normal}
+  td.name::before{content:""}
+}
+
+.wave{display:block;width:100%;height:60px;margin-top:-1px}
+
+.sun{
+  background-color:var(--sun);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cg transform='translate(36,36)'%3E%3Cg fill='%23f0a90a'%3E%3Cellipse cy='-19' rx='6' ry='12'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(45)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(90)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(135)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(180)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(225)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(270)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(315)'/%3E%3C/g%3E%3Ccircle r='10' fill='%235a3912'/%3E%3Ccircle r='5' fill='%237a5220'/%3E%3C/g%3E%3Cg transform='translate(98,96) scale(.75)'%3E%3Cg fill='%23fbd34f'%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(22)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(67)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(112)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(157)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(202)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(247)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(292)'/%3E%3Cellipse cy='-19' rx='6' ry='12' transform='rotate(337)'/%3E%3C/g%3E%3Ccircle r='10' fill='%235a3912'/%3E%3C/g%3E%3C/svg%3E");
+  position:relative;padding:2.2rem 1rem;text-align:center}
+.sun::before{content:"";position:absolute;inset:0;background:rgba(248,198,48,.85);pointer-events:none}
+.sun > *{position:relative}
+.back{display:inline-block;text-decoration:none;background:var(--cream);color:var(--brown);font-weight:700;border:3px solid var(--brown);border-radius:999px;padding:.5rem 1.6rem}
+.back:hover{background:#fff}
+
+footer{background:var(--leaf);color:#f3f8e9;text-align:center;padding:1.4rem 1rem;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<div class="nemo">
+  <header>
+    <a class="logo" href="index.html">花のべんきょうノート</a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="blog.html">ブログ</a></li>
+        <li><a href="column.html" aria-current="page">コラム</a></li>
+        <li><a href="about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="title">
+    <h1>はな一覧メモ</h1>
+    <p>名前・学術名・花言葉・解説</p>
+  </div>
+</div>
+
+<section class="list">
+  <!-- 花を増やすときは、<tr> のかたまりをコピーして追加してください（以下は仮の内容です） -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>名前</th><th>学術名</th><th>花言葉</th><th>解説</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name">ネモフィラ</td>
+          <td class="sci" data-label="学術名">Nemophila menziesii</td>
+          <td data-label="花言葉">可憐、あなたを許す</td>
+          <td data-label="解説">北米原産の一年草。和名はルリカラクサ。春に空色の小さな花を咲かせ、群生すると一面が青く染まる。</td>
+        </tr>
+        <tr>
+          <td class="name">向日葵（ヒマワリ）</td>
+          <td class="sci" data-label="学術名">Helianthus annuus</td>
+          <td data-label="花言葉">あなただけを見つめる、憧れ</td>
+          <td data-label="解説">北米原産のキク科の一年草。大きな花は小さな花の集まりで、つぼみの時期は太陽の動きに合わせて向きを変える。</td>
+        </tr>
+        <tr>
+          <td class="name">コスモス</td>
+          <td class="sci" data-label="学術名">Cosmos bipinnatus</td>
+          <td data-label="花言葉">調和、乙女の真心（ピンク）</td>
+          <td data-label="解説">メキシコ原産のキク科の一年草。漢字では秋桜と書き、秋に細い茎の先でピンクや白の花を咲かせる。</td>
+        </tr>
+        <tr>
+          <td class="name">チューリップ</td>
+          <td class="sci" data-label="学術名">Tulipa gesneriana</td>
+          <td data-label="花言葉">思いやり、愛の告白（赤）</td>
+          <td data-label="解説">春に咲く球根植物。色の種類が多く、色ごとに花言葉が違う。</td>
+        </tr>
+        <tr>
+          <td class="name">ソメイヨシノ</td>
+          <td class="sci" data-label="学術名">Cerasus × yedoensis</td>
+          <td data-label="花言葉">精神の美、優れた美人</td>
+          <td data-label="解説">バラ科のサクラの品種。葉が出る前に淡いピンクの花が一斉に咲き、日本のお花見で最もよく知られている。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,0 C200,60 400,60 600,30 C800,0 1000,0 1200,40 L1200,60 L0,60 Z" fill="#f8c630"/>
+  <path d="M0,0 L1200,0 L1200,40 C1000,0 800,0 600,30 C400,60 200,60 0,0 Z" fill="#fff8df"/>
+</svg>
+
+<div class="sun">
+  <a class="back" href="column.html">コラムにもどる</a>
+</div>
+
+<footer>
+  <p>© 花のべんきょうノート</p>
+</footer>
+
+</body>
+</html>
